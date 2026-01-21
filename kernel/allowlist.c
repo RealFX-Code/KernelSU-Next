@@ -24,7 +24,9 @@
 #include "selinux/selinux.h"
 #include "allowlist.h"
 #include "manager.h"
+#ifndef CONFIG_KSU_SUSFS
 #include "syscall_hook_manager.h"
+#endif // #ifndef CONFIG_KSU_SUSFS
 #include "su_mount_ns.h"
 #include "kernel_compat.h"
 
@@ -267,10 +269,12 @@ out:
 
 	if (persist) {
 		persistent_allow_list();
+#ifndef CONFIG_KSU_SUSFS
 #ifdef KSU_KPROBES_HOOK
 		// FIXME: use a new flag
 		ksu_mark_running_process();
-#endif
+#endif // #ifdef KSU_KPROBES_HOOK
+#endif // #ifndef CONFIG_KSU_SUSFS
 	}
 
 	return result;
